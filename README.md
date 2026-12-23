@@ -56,9 +56,20 @@ The entire app lives in **one `index.html` file**, plus an `assets27/` folder wi
 
 The room is modelled entirely in code with Blender, its light is baked into separate layers, and a small hand-written WebGL2 renderer mixes them live, with a real shadow-casting spotlight. No 3D library. Slow devices drop resolution on their own, and a browser without WebGL2 still gets the whole app, just without the room.
 
-<img src="docs/screenshots/2027-christmas.jpg" alt="The room at Christmas: red walls, plaid curtains, a lit fireplace, candles everywhere and a tree by the snowy window" width="850">
+**The room dresses for the season.** The four big occasions each get a room of their own, rebuilt from scratch, and the whole app changes colour with it.
 
-The room dresses for the season. Christmas is a cosy winter night: red walls, plaid curtains, candles that lean when you pass and relight after you blow them out, a fireplace that flares when you add a log, the cat asleep beside it and snow outside. From 27 December to New Year it is number balloons, party hats, a countdown and fireworks. Preview a holiday with [`?preview=noel`](https://tedu-app.netlify.app/?preview=noel&chao) or [`?preview=newyear`](https://tedu-app.netlify.app/?preview=newyear&chao).
+| <img src="docs/screenshots/2027-christmas.jpg" alt="Christmas: red walls, plaid curtains, a lit fireplace, candles and a tree by the snowy window" width="420"> | <img src="docs/screenshots/2027-newyear.jpg" alt="New Year's Eve: starry navy walls, a balloon arch, 2027 number balloons, a mirror ball and fireworks over the city" width="420"> |
+|:---:|:---:|
+| **Christmas**, 18 to 26 December | **New Year's Eve**, 27 December to 3 January |
+| <img src="docs/screenshots/2027-tet.jpg" alt="Lunar New Year morning: yellow lime walls, patterned tiles, an apricot blossom tree hung with red envelopes, couplets and lanterns" width="420"> | <img src="docs/screenshots/2027-valentine.jpg" alt="Valentine: heart balloons, a teddy bear, roses and a heart-shaped hot-air balloon outside the window" width="420"> |
+| **Tết (Lunar New Year)**, late January to mid February | **Valentine**, 13 and 14 February |
+
+- **Christmas:** candles lean when you pass and relight after you blow them out, and the fireplace flares when you add a log.
+- **New Year's Eve:** the mirror ball scatters light across the room, a clock counts down, and one button sets off fireworks over the city.
+- **Tết:** pick a lucky bud from the apricot tree, open a red envelope for a wish, and catch the lion dance passing the window. The zodiac animal and the year's name follow the lunar calendar.
+- **Valentine:** tap the balloons to release hearts, read the letter on the desk, blow out the candles.
+
+The other dozen or so holidays (8 March, 30 April, Mid-Autumn, Teachers' Day...) use the everyday room, with walls and curtains repainted to match. Preview any of them with `?preview=`: [`noel`](https://tedu-app.netlify.app/?preview=noel), [`newyear`](https://tedu-app.netlify.app/?preview=newyear), [`tet`](https://tedu-app.netlify.app/?preview=tet), [`valentine`](https://tedu-app.netlify.app/?preview=valentine). Add `&chao` for the welcome page.
 
 ## Features
 
