@@ -1,20 +1,20 @@
 <div align="center">
 
-# TEdu ✳
+# TEdu
 
-### The teaching ledger shop · for devoted tutors
+### The teaching notebook for devoted tutors
 
-*A complete management ledger for a solo tutor / teacher — students, classes, timetable, attendance, tuition, printable receipts, test scores, lesson journals, a document library and an AI assistant — all packed into **a single HTML file**, dressed as a 1960s Saigon stationery shop.*
+*A complete management notebook for a solo tutor: students, classes, timetable, attendance, tuition, printable slips, test scores, lesson journals, a document library and an AI assistant. It is **one HTML file** that opens onto a live 3D teaching corner.*
 
-**🌐 Try it now: [tedu-app.netlify.app](https://tedu-app.netlify.app)** — click **"Xem thử bản demo"** (Try the demo), no account needed.
+**🌐 Try it now: [tedu-app.netlify.app](https://tedu-app.netlify.app)**, then click **"Xem thử bản demo"** (Try the demo). No account needed.
 
 ![Languages](https://img.shields.io/badge/languages-VI%20%C2%B7%20EN%20%C2%B7%20KO-93392C)
 ![Single file](https://img.shields.io/badge/entire%20app-1%20HTML%20file-B08D3F)
-![No build](https://img.shields.io/badge/build%20step-none-2F5D50)
+![WebGL2](https://img.shields.io/badge/3D-hand--written%20WebGL2-2E7BFF)
 ![Firebase](https://img.shields.io/badge/cloud%20sync-Firebase%20(optional)-33506B)
 ![License](https://img.shields.io/badge/license-MIT-2B2318)
 
-<img src="docs/screenshots/01-landing.png" alt="TEdu landing page" width="850">
+<img src="docs/screenshots/2027-landing.jpg" alt="TEdu welcome page: a dark classroom, a spotlight on the blackboard, the headline written in chalk" width="850">
 
 </div>
 
@@ -23,6 +23,7 @@
 ## Table of contents
 
 - [Why TEdu exists](#why-tedu-exists)
+- [The 2027 interface](#the-2027-interface)
 - [Features](#features)
 - [Screenshot gallery](#screenshot-gallery)
 - [Use it in 30 seconds](#use-it-in-30-seconds)
@@ -40,7 +41,24 @@ A solo tutor usually runs their classes with a paper notebook + Zalo + Excel: at
 
 **Take attendance, and tuition adds itself up.** Every session you mark is billed straight into each student's monthly balance at their per-session rate. When collection day comes, open *Tuition* and every number is already there — with a printable receipt, a VietQR code pre-filled with the amount due, and ready-made parent messages.
 
-The entire app lives in **one `index.html` file** — nothing to install, no server required; open it in a browser and it runs. Connect Firebase (optional) for Google sign-in and multi-device cloud sync.
+The entire app lives in **one `index.html` file**, plus an `assets27/` folder with the baked 3D room. There is nothing to install and no server to run. Connect Firebase (optional) for Google sign-in and multi-device cloud sync.
+
+## The 2027 interface
+
+**The welcome page is a stage.** The room is dark and a spotlight does the talking. Scroll to a feature and the beam sweeps to that object, then the object performs its own job: the pencil ticks names in the notebook, the calendar flips to today, the tuition slip gets stamped, the score curve draws itself, the laptop answers. Everything on stage comes from the same sample notebook as the demo, so "try it" opens the exact class, student and amount you were just looking at.
+
+| <img src="docs/screenshots/2027-attendance.jpg" alt="Spotlight on the attendance notebook" width="420"> | <img src="docs/screenshots/2027-fees.jpg" alt="Spotlight on the piggy bank and the tuition slip" width="420"> |
+|:---:|:---:|
+
+**The dashboard is a living room.** The blackboard lists today's classes, the wall calendar shows the real date, the book spines carry your class names and colours, student portraits are pinned to the cork board, and the slip next to the piggy bank shows what is still unpaid. Sun, moon and lamplight follow the real clock. Hover an object and it moves; click it and you land on the matching page.
+
+<img src="docs/screenshots/2027-dashboard.jpg" alt="Dashboard" width="850">
+
+The room is modelled entirely in code with Blender, its light is baked into separate layers, and a small hand-written WebGL2 renderer mixes them live, with a real shadow-casting spotlight. No 3D library. Slow devices drop resolution on their own, and a browser without WebGL2 still gets the whole app, just without the room.
+
+<img src="docs/screenshots/2027-christmas.jpg" alt="The room at Christmas: a tree by the snowy window, the cat in a Santa hat, a sleigh crossing the moon" width="850">
+
+The room dresses for the season. Christmas 2026 brings a tree by the snowy window, a wreath around the clock and a sleigh crossing the sky; from 27 December it is number balloons, party hats, a countdown and fireworks. Preview a holiday with [`?preview=noel`](https://tedu-app.netlify.app/?preview=noel&chao) or [`?preview=newyear`](https://tedu-app.netlify.app/?preview=newyear&chao). The previous look stays available at `?ui=2026`.
 
 ## Features
 
@@ -53,7 +71,7 @@ The entire app lives in **one `index.html` file** — nothing to install, no ser
 
 ### 💰 Finance
 - **Self-calculating tuition** = sessions attended × rate; per-student, per-month tracking of collected vs. outstanding, plus a monthly progress bar.
-- **Vintage tuition receipts** — old-mail-style slips: serial number, dated postmark, dotted leader lines, the amount written out in words, an attendance grid like a punch card, and a red **"PAID IN FULL"** stamp slammed diagonally when settled. Print one receipt or **the whole month at once**.
+- **Tuition slips** — serial number, every billed session, the amount written out in words, and a red **"PAID IN FULL"** stamp when settled. Print one slip or **the whole month at once**, or send parents a link they can open without an account.
 - **VietQR auto-filled** with the remaining amount, or **upload your own QR image** to use permanently.
 - **Ready-made parent messages** — tuition reminder, absence notice, progress report — one click to copy into Zalo/SMS.
 
@@ -64,7 +82,7 @@ The entire app lives in **one `index.html` file** — nothing to install, no ser
 
 ### 🤖 AI assistant
 - **Command it in plain words** — *"add student Lan, class 8A, Literature, 160k"*, *"collect Minh Anh 500k"*, *"attendance for Math 9 today"*, *"delete class Văn 9"* — the assistant drafts the ledger entry for you.
-- **Always confirms before writing**: every command produces a receipt-style summary card (Confirm / Cancel), so a misheard name never wrecks your ledger.
+- **Always confirms before writing**: every command produces a summary card (Confirm / Cancel), so a misheard name never wrecks your ledger.
 - **Answers from your real data**: "what's on today?", "who hasn't paid?", "this month's total?", "show me Minh Anh" — instant answers with quick-action buttons.
 - **Two modes**: a built-in offline command parser that works with zero setup, and an optional **free Gemini API key** (aistudio.google.com/app/apikey) pasted into Settings for natural conversation in any phrasing, any language.
 
@@ -86,6 +104,16 @@ The entire app lives in **one `index.html` file** — nothing to install, no ser
 
 | | |
 |:---:|:---:|
+| **Student profile** — classes, month, tuition and scores in one screen<br><img src="docs/screenshots/2027-profile.jpg" width="420"> | **Timetable** — real dates, one colour per class<br><img src="docs/screenshots/2027-timetable.jpg" width="420"> |
+| **Tuition** — unbilled, awaiting payment and collected at a glance<br><img src="docs/screenshots/2027-tuition.jpg" width="420"> | **Dark mode** — the lamp is on, the rest of the room rests<br><img src="docs/screenshots/2027-dark.jpg" width="420"> |
+
+<img src="docs/screenshots/2027-mobile.jpg" alt="On a phone: welcome page, spotlight, dashboard and attendance" width="850">
+
+<details>
+<summary><b>The 2026 look</b> — a 1960s Saigon stationery shop, still there at <code>?ui=2026</code></summary>
+
+| | |
+|:---:|:---:|
 | **Dashboard** — monthly stats, today's classes, who still owes<br><img src="docs/screenshots/03-dashboard.png" width="420"> | **Students** — ledger-style list, stamp badges, quick actions<br><img src="docs/screenshots/04-students.png" width="420"> |
 | **Excel-like bulk add** — paste from a spreadsheet, edit like one<br><img src="docs/screenshots/05-bulk-excel.png" width="420"> | **Class book** — per-class journal: sessions, attendance, tuition<br><img src="docs/screenshots/06-so-lop.png" width="420"> |
 | **Timetable** — a real month calendar, one colour per class<br><img src="docs/screenshots/07-tkb-month.png" width="420"> | **Attendance** — present / absent / late, notes per session<br><img src="docs/screenshots/08-attendance.png" width="420"> |
@@ -94,13 +122,15 @@ The entire app lives in **one `index.html` file** — nothing to install, no ser
 | **AI assistant** — plain-word commands, confirm-before-write cards<br><img src="docs/screenshots/14-ai.png" width="420"> | **Sign-in screen** — Google / demo / admin gate<br><img src="docs/screenshots/02-login.png" width="420"> |
 | **English interface** — VI/EN/KO switched instantly<br><img src="docs/screenshots/13-dashboard-en.png" width="420"> | |
 
+</details>
+
 ## Use it in 30 seconds
 
 1. Open **[tedu-app.netlify.app](https://tedu-app.netlify.app)**.
 2. Click **"Xem thử bản demo"** (Try the demo) — you land straight in the app with 12 students, 6 classes, attendance, tuition and sample documents.
 3. Like it? Go back to the sign-in screen and hit **"Sign in with Google"** — your own ledger is created instantly, empty and cloud-synced.
 
-Or run it fully offline: download [`index.html`](index.html) and open it in a browser (the file points at the demo's Firebase — for a private offline ledger, change one line to `window.TEDU_FIREBASE_CONFIG = null;`).
+Or run it offline: download this repo and open [`index.html`](index.html) in a browser. For a private offline notebook, change one line to `window.TEDU_FIREBASE_CONFIG = null;`. Opened straight from disk the browser will not load the 3D room; to see it, serve the folder with `python3 -m http.server`.
 
 ## Self-host your own copy
 
@@ -116,7 +146,7 @@ The short version:
 3. Firestore → create DB → paste the security rules (included in the guide) → Publish
 4. Project settings → create a Web app → copy firebaseConfig
 5. Paste the config into index.html (the window.TEDU_FIREBASE_CONFIG = ... line)
-6. Drag index.html onto app.netlify.com/drop → instant URL
+6. Put index.html and the assets27 folder in one folder, drag that folder onto app.netlify.com/drop → instant URL
 7. Authentication → Authorized domains → add that domain
 8. Firestore → collection `admins` → create a doc whose ID is your email (lowercase)
 ```
@@ -124,24 +154,26 @@ The short version:
 ## Architecture & tech
 
 ```text
-index.html  (~340 KB, everything in one file)
-├── CSS      "1960s stationery shop" design system: aged paper, double-rule
-│            frames, rotating postmarks, fleurons, letterpress buttons, ledger tables
-├── HTML     landing page + app shell (sidebar, 13 pages, auth gate)
-└── JS       vanilla JavaScript — no framework, no bundler
+index.html  (~3.4 MB, the whole app: both looks, 20 holidays, three languages)
+├── HTML     welcome page + app shell (sidebar, 13 pages, sign-in gate)
+├── CSS      the 2027 look, and the 2026 look switched off beside it
+└── JS       vanilla JavaScript — no framework, no 3D library
     ├── Data       localStorage (one key per account)
     ├── Documents  IndexedDB — binary files stay on-device, zero cloud cost
     ├── Sync       Firebase Auth (Google) + Firestore, 1.5s debounce,
     │              graceful offline fallback when config = null
+    ├── Room       WebGL2: baked light layers (day, night, lamp, fireworks) mixed
+    │              live, a shadow-mapped spotlight, every object animated on its own
     ├── i18n       VI/EN/KO dictionary + MutationObserver for dynamic UI
     ├── AI         offline Vietnamese command parser + optional Gemini API,
     │              every write gated behind a confirmation card
-    └── Printing   pure-CSS receipt rendering, VietQR (img.vietqr.io)
+    └── Printing   pure-CSS slips, VietQR (img.vietqr.io)
+assets27/   (~1.8 MB, the 3D room: meshes and light maps, baked in Blender)
 ```
 
-- **Fonts:** Playfair Display · Be Vietnam Pro · Dancing Script (Google Fonts, full Vietnamese support).
-- **Palette:** paper `#F1EAD8` · sepia ink `#2B2318` · oxblood `#93392C` · deep green `#2F5D50` · aged gold `#B08D3F` · espresso `#221B12`. Absolutely no purple 🙂.
-- **No build step** — edit the file, save, reload. Updating the deployed app = drag the new file over the old one on Netlify; user data is untouched because it lives in Firestore.
+- **Fonts:** Google Sans Flex and Playpen Sans (Google Fonts, full Vietnamese support).
+- **No build step here** — `index.html` is ready to serve. The source of the 2027 look, including the Blender scripts, lives in [tedu-fullstack/web27](https://github.com/doxuta/tedu-fullstack/tree/main/web27).
+- **Updating a deployed copy** — drag the folder (`index.html` + `assets27/`) onto Netlify again. User data is untouched because it lives in Firestore.
 
 ## Security & data
 
@@ -163,7 +195,7 @@ Released under the [MIT](LICENSE) license — use, modify and share freely; just
 
 <div align="center">
 
-*Kept with care ❦ TEdu · EST. 2026*
+*Kept with care · TEdu, est. 2026*
 
 Made with ☕ by **Tai Doan** — together with Claude
 

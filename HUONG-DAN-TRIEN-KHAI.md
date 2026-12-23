@@ -94,8 +94,8 @@ service cloud.firestore {
 ## Bước 5 — Đưa web lên mạng (2 phút)
 
 Cách dễ nhất — **Netlify Drop** (không cần cài gì):
-1. Đổi tên file thành `index.html`.
-2. Mở https://app.netlify.com/drop → kéo thả file vào → nhận link dạng `https://ten-gi-do.netlify.app`.
+1. Đổi tên file thành `index.html`, đặt cùng thư mục `assets27/` (căn phòng 3D) vào chung một thư mục.
+2. Mở https://app.netlify.com/drop → kéo thả cả thư mục đó vào → nhận link dạng `https://ten-gi-do.netlify.app`.
 3. (Tuỳ chọn) Đổi tên miền phụ trong Site settings, hoặc gắn tên miền riêng.
 
 Cách chính chủ — **Firebase Hosting** (cần Node.js):
@@ -103,7 +103,7 @@ Cách chính chủ — **Firebase Hosting** (cần Node.js):
 npm i -g firebase-tools
 firebase login
 mkdir tedu && cd tedu && mkdir public
-# chép file index.html vào thư mục public/
+# chép index.html và thư mục assets27/ vào thư mục public/
 firebase init hosting   # chọn project tedu-app, public dir = public, single-page: No
 firebase deploy
 ```
@@ -116,7 +116,7 @@ Firebase Console → **Authentication → Settings → Authorized domains** → 
 ## Bước 7 — Phong mình làm quản trị viên (1 phút)
 
 1. Firestore Database → **Start collection** → Collection ID: `admins` → Next.
-2. **Document ID**: gõ đúng email Google của bạn, VIẾT THƯỜNG toàn bộ (vd `xuantai.net@gmail.com`).
+2. **Document ID**: gõ đúng email Google của bạn, VIẾT THƯỜNG toàn bộ (vd `ten.ban@gmail.com`).
 3. Thêm field: `at` (string) = ngày hôm nay. → Save.
 4. Mở web → đăng nhập bằng email đó → sidebar hiện mục **Quản trị**.
 
@@ -133,7 +133,7 @@ Firebase Console → **Authentication → Settings → Authorized domains** → 
 - Ai mở link cũng thấy trang giới thiệu → bấm vào là màn **Đăng nhập bằng Google** — lần đầu đăng nhập tức là đăng ký, tự tạo sổ riêng.
 - Dữ liệu của mỗi tài khoản tách biệt hoàn toàn, đồng bộ tự động (góc sidebar có đèn "Đã đồng bộ / Đang lưu").
 - **Trang Quản trị** (chỉ admin thấy): danh sách toàn bộ tài khoản (ngày đăng ký, hoạt động cuối, số học sinh), nút **Khoá / Mở khoá** từng tài khoản (khoá là chặn từ tầng máy chủ, không đọc/ghi được gì), bật **Chế độ bảo trì** (chặn tất cả trừ admin), **phát thông báo** hiện ở Tổng quan của mọi người, thêm quản trị viên khác bằng email.
-- **Cập nhật phiên bản web**: sửa file `index.html` → kéo thả đè lên Netlify (hoặc `firebase deploy` lại) → người dùng tải lại trang là dùng bản mới. Dữ liệu không bị ảnh hưởng vì nằm ở Firestore.
+- **Cập nhật phiên bản web**: sửa file `index.html` → kéo thả cả thư mục (`index.html` cùng `assets27/`) đè lên Netlify (hoặc `firebase deploy` lại) → người dùng tải lại trang là dùng bản mới. Dữ liệu không bị ảnh hưởng vì nằm ở Firestore.
 
 ## Lưu ý
 
