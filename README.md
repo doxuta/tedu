@@ -109,21 +109,6 @@ The room dresses for the season. Christmas 2026 brings a tree by the snowy windo
 
 <img src="docs/screenshots/2027-mobile.jpg" alt="On a phone: welcome page, spotlight, dashboard and attendance" width="850">
 
-<details>
-<summary><b>The 2026 look</b> — a 1960s Saigon stationery shop, still there at <code>?ui=2026</code></summary>
-
-| | |
-|:---:|:---:|
-| **Dashboard** — monthly stats, today's classes, who still owes<br><img src="docs/screenshots/03-dashboard.png" width="420"> | **Students** — ledger-style list, stamp badges, quick actions<br><img src="docs/screenshots/04-students.png" width="420"> |
-| **Excel-like bulk add** — paste from a spreadsheet, edit like one<br><img src="docs/screenshots/05-bulk-excel.png" width="420"> | **Class book** — per-class journal: sessions, attendance, tuition<br><img src="docs/screenshots/06-so-lop.png" width="420"> |
-| **Timetable** — a real month calendar, one colour per class<br><img src="docs/screenshots/07-tkb-month.png" width="420"> | **Attendance** — present / absent / late, notes per session<br><img src="docs/screenshots/08-attendance.png" width="420"> |
-| **Tuition** — auto-summed per session, progress bar, quick collect<br><img src="docs/screenshots/09-fees.png" width="420"> | **Vintage receipt** — "PAID IN FULL" stamp, amount in words, VietQR<br><img src="docs/screenshots/10-receipt.png" width="420"> |
-| **Document library** — any format, previews, pinned to lessons<br><img src="docs/screenshots/11-library.png" width="420"> | **In-app guide** — 10+ chapters, clickable illustrations<br><img src="docs/screenshots/12-guide.png" width="420"> |
-| **AI assistant** — plain-word commands, confirm-before-write cards<br><img src="docs/screenshots/14-ai.png" width="420"> | **Sign-in screen** — Google / demo / admin gate<br><img src="docs/screenshots/02-login.png" width="420"> |
-| **English interface** — VI/EN/KO switched instantly<br><img src="docs/screenshots/13-dashboard-en.png" width="420"> | |
-
-</details>
-
 ## Use it in 30 seconds
 
 1. Open **[tedu-app.netlify.app](https://tedu-app.netlify.app)**.
@@ -154,9 +139,9 @@ The short version:
 ## Architecture & tech
 
 ```text
-index.html  (~3.4 MB, the whole app: both looks, 20 holidays, three languages)
+index.html  (~1 MB, 0.4 MB over the wire: the whole app, 20 holidays, three languages)
 ├── HTML     welcome page + app shell (sidebar, 13 pages, sign-in gate)
-├── CSS      the 2027 look, and the 2026 look switched off beside it
+├── CSS      one hand-written stylesheet, light and dark
 └── JS       vanilla JavaScript — no framework, no 3D library
     ├── Data       localStorage (one key per account)
     ├── Documents  IndexedDB — binary files stay on-device, zero cloud cost
@@ -168,7 +153,7 @@ index.html  (~3.4 MB, the whole app: both looks, 20 holidays, three languages)
     ├── AI         offline Vietnamese command parser + optional Gemini API,
     │              every write gated behind a confirmation card
     └── Printing   pure-CSS slips, VietQR (img.vietqr.io)
-assets27/   (~1.8 MB, the 3D room: meshes and light maps, baked in Blender)
+assets27/   the 3D room: meshes and light maps, baked in Blender, loaded as needed
 ```
 
 - **Fonts:** Google Sans Flex and Playpen Sans (Google Fonts, full Vietnamese support).
