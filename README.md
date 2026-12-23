@@ -56,9 +56,9 @@ The entire app lives in **one `index.html` file**, plus an `assets27/` folder wi
 
 The room is modelled entirely in code with Blender, its light is baked into separate layers, and a small hand-written WebGL2 renderer mixes them live, with a real shadow-casting spotlight. No 3D library. Slow devices drop resolution on their own, and a browser without WebGL2 still gets the whole app, just without the room.
 
-<img src="docs/screenshots/2027-christmas.jpg" alt="The room at Christmas: a tree by the snowy window, the cat in a Santa hat, a sleigh crossing the moon" width="850">
+<img src="docs/screenshots/2027-christmas.jpg" alt="The room at Christmas: red walls, plaid curtains, a lit fireplace, candles everywhere and a tree by the snowy window" width="850">
 
-The room dresses for the season. Christmas 2026 brings a tree by the snowy window, a wreath around the clock and a sleigh crossing the sky; from 27 December it is number balloons, party hats, a countdown and fireworks. Preview a holiday with [`?preview=noel`](https://tedu-app.netlify.app/?preview=noel&chao) or [`?preview=newyear`](https://tedu-app.netlify.app/?preview=newyear&chao). The previous look stays available at `?ui=2026`.
+The room dresses for the season. Christmas is a cosy winter night: red walls, plaid curtains, candles that lean when you pass and relight after you blow them out, a fireplace that flares when you add a log, the cat asleep beside it and snow outside. From 27 December to New Year it is number balloons, party hats, a countdown and fireworks. Preview a holiday with [`?preview=noel`](https://tedu-app.netlify.app/?preview=noel&chao) or [`?preview=newyear`](https://tedu-app.netlify.app/?preview=newyear&chao).
 
 ## Features
 
