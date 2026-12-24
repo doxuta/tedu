@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/logo.png" alt="TEdu logo: the T is a desk lamp whose stem is a pencil writing in an open notebook" width="128">
+
 # TEdu
 
 ### The teaching notebook for devoted tutors
@@ -55,6 +57,8 @@ The entire app lives in **one `index.html` file**, plus an `assets27/` folder wi
 <img src="docs/screenshots/2027-dashboard.jpg" alt="Dashboard" width="850">
 
 The room is modelled entirely in code with Blender, its light is baked into separate layers, and a small hand-written WebGL2 renderer mixes them live, with a real shadow-casting spotlight. No 3D library. Slow devices drop resolution on their own, and a browser without WebGL2 still gets the whole app, just without the room.
+
+**The logo is lamp, pencil and notebook.** The T is a desk lamp, its stem a pencil writing in an open notebook: everything a tutor needs for an evening of lesson planning. It flickers on when the page opens, lights up together with the desk lamp in the room, and wears a hat on holidays.
 
 **The room dresses for the season.** The four big occasions each get a room of their own, rebuilt from scratch, and the whole app changes colour with it.
 
